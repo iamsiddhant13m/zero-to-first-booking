@@ -1,0 +1,22 @@
+# Raw data never goes to GitHub (AirROI licence: CC BY-NC 4.0)
+data/
+**/raw/
+*.csv
+*.parquet
+*.json
+*.duckdb
+*.db
+*.pbix
+
+# Secrets
+.env
+*.key
+
+# Python
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+
+# OS
+.DS_Store
+Thumbs.db

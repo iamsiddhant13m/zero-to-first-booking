@@ -5,7 +5,7 @@
 | Z-001 | 2026-12-28 | Name: Zero to First Booking | Clear funnel story |
 | Z-002 | 2026-12-28 | Repo private until final review | Check licence and README first |
 | Z-003 | 2026-12-28 | DuckDB for the pipeline | Free, local, SQL on files |
-| Z-004 | 2026-12-28 | Web dashboard from summary tables (replaces "Power BI from summary tables") | Case-study story and one shareable link; a .pbix would embed data. Power BI is shown in the Olist project |
+| Z-004 | 2026-12-28 | Web dashboard built from summary tables | Fits the case-study story (problem, test, plan) and gives one shareable link; numbers come from the saved tables |
 | Z-005 | 2026-12-28 | Funnel is a PROXY (reviews = stays) | No public booking data |
 | Z-006 | 2026-12-28 | Data: Kaggle "Airbnb Dataset" (CC0), India rows only (replaces AirROI free extracts) | AirROI samples had 100 rows and no zero-review listings; Kaggle has 2,779 Indian listings |
 | Z-007 | 2026-12-28 | State cleaning with an explicit STATE_MAP (77 labels to 29 + Unknown) | Raw address parsing left typos, other scripts and cities as "states" |

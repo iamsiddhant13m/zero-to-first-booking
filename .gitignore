@@ -4,7 +4,6 @@
 *.parquet
 *.duckdb
 *.db
-*.pbix
 data/
 **/raw/
 .env

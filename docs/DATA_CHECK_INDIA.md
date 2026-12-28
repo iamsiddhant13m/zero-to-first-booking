@@ -1,7 +1,7 @@
 # Data decision: Indian listings (28 Dec 2026)
 
 ## What happened
-- AirROI free downloads (CSV and Parquet) gave 100-row samples with no zero-review listings (see DOWNLOAD_TEST.md). Not usable for the funnel.
+- A free sample from another source (AirROI) had 100 rows and no zero-review listings, so it could not support a funnel.
 - Kaggle "Airbnb Dataset" (Ashish Jangra, CC0, 12,800 listings worldwide) was checked and used.
 
 ## Observed in that file (checked 28 Dec 2026; raw stays on the laptop)

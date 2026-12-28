@@ -56,8 +56,8 @@ Install: `pip install duckdb pandas scipy statsmodels pyarrow`
 Baseline 25.8% stalled, target 20.8% (5 points), 0.05 two-sided, power 0.80: 1,119 per group (shown as 1,120); 1,355 per group if two tests share the error budget (0.025 each). Other sizes at 0.05: 3-point 3,206; 4-point 1,776; 6-point 765; 7-point 552.
 This is a design only. No experiment was run. The main test in the plan is the Host Experiment Kit (14 days before vs after); the A/B test is the stronger version for a platform with its own data.
 
-## What was NOT done
-- No Power BI .pbix. The dashboard is a web page built from the saved tables; the generator and checker are in `07_Web_Dashboard`.
+## Scope and data notes
+- The dashboard is a web page built from the saved tables; the generator and checker are in `07_Web_Dashboard`.
 - No real bookings, listing creation dates or scrape date in the data. A review stands in for a completed stay (PROXY).
 - Price is assumed to be INR per night.
 - The sample is not all of India: Himachal Pradesh, Goa and Uttarakhand are about 55% of listings; Karnataka has only 46.

@@ -1,7 +1,11 @@
 # AI log
 
-Short honest log of how AI was used. Add a line after every session.
+Short honest log of how AI (Claude) was used. The analysis was run on the real data with code; every number is reproducible from the scripts.
 
 | Date | Phase | What I asked Claude | What it gave | What I changed or rejected |
 |---|---|---|---|---|
-| 2026-12-28 | 0 | Set up private repo, check data source, write blueprint | Repo, .gitignore, DATA_CHECK, BLUEPRINT | (fill in) |
+| 2026-12-28 | 0 | Set up repo, check the data source, write a blueprint | Repo, .gitignore, data check, blueprint | Switched data source after the AirROI samples failed the check |
+| 2026-12-28 | 2-4 | Build the DuckDB pipeline, SQL funnel, hypothesis tests | Scripts with reconciliation checks, tests, A/B sizes | Asked for a review of weak points; accepted fixes below |
+| 2026-12-28 | Review | Find bottlenecks and weak points | List of issues: two bases, messy states, wording, small samples, photo cap, A/B gaps | Moved to one base, state map, honest wording, CI whiskers, robustness checks |
+| 2026-12-28 | 5-6 | Design the dashboard and solution | Three-slide web dashboard, segment playbook, 45-day plan | Chose palette, removed "what this cannot tell you" section, made solution slide compact, replaced the A/B-only test with the Host Experiment Kit |
+| 2026-12-28 | 7 | Prepare the GitHub upload | README, results generated from tables, logs | Kept repo private until approved |

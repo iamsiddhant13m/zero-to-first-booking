@@ -88,8 +88,21 @@ flowchart TD
 ## Run it yourself
 
 1. Download `airbnb.csv` from Kaggle ("Airbnb Dataset", Ashish Jangra). The data file is not stored in this repo.
-2. `pip install duckdb pandas scipy statsmodels pyarrow`
-3. Follow the run order in [docs/TECHNICAL_OVERVIEW.md](docs/TECHNICAL_OVERVIEW.md).
+2. Install the packages (Python 3.10 or newer): `pip install -r requirements.txt`
+3. Run these from the repo root, in this order:
+
+```bash
+python 02_Pipeline/build_db.py airbnb.csv zfb.duckdb
+python 03_Funnel_SQL/run_funnel.py zfb.duckdb 03_Funnel_SQL/funnel.sql 06_Dashboard/summary
+python 04_Tests/run_tests.py zfb.duckdb 06_Dashboard/summary
+python 04_Tests/robustness.py zfb.duckdb 06_Dashboard/summary
+python 04_Tests/sample_size.py 06_Dashboard/summary
+python 04_Tests/make_results_md.py 06_Dashboard/summary RESULTS.md
+python 07_Web_Dashboard/build_dashboard.py 06_Dashboard/summary 07_Web_Dashboard/dashboard_template.html dashboard_out
+python 07_Web_Dashboard/check_dashboard.py 06_Dashboard/summary dashboard_out/index.html
+```
+
+No step uses random numbers, so the same file gives the same tables every time. What each step does is in [docs/TECHNICAL_OVERVIEW.md](docs/TECHNICAL_OVERVIEW.md).
 
 ## Read with care
 

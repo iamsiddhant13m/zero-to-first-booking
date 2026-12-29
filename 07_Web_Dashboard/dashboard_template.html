@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zero to First Booking: dashboard proposal</title>
-<meta name="claude:search" content="A three-slide analytics dashboard for an Airbnb India host-activation case study. Slide one is the problem and analysis with a funnel, donut, bar and line charts. Slide two shows solutions and testing results from hypothesis tests plus an A/B test design. Slide three is a 45-day action plan with demand and supply, seasonal and property-size playbooks for hosts. Warm white, brown and charcoal palette, light and dark mode.">
+<meta name="description" content="Why do Indian Airbnb listings stall before a first review, and what should a host or platform try first? A three-slide analytics case study: problem, solution and testing, and a 45-day action plan.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zero to First Booking: Airbnb India host-activation case study">
+<meta property="og:description" content="1 in 4 Indian Airbnb listings has no review yet. Findings from 2,779 listings, tests, and a 45-day action plan.">
+<meta property="og:image" content="https://iamsiddhant13m.github.io/zero-to-first-booking/docs/images/dashboard_hero.png">
+<meta property="og:url" content="https://iamsiddhant13m.github.io/zero-to-first-booking/07_Web_Dashboard/index.html">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{color-scheme:light;--bg:#ffffff;--card:#fff;--ink:#2a2018;--ink2:#7a6d5f;--line:#e8e2d9;--brown:#6b4423;--b2:#9a6b43;--b3:#c9ad8a;--b4:#e8dccb;--cream:#f4eee5;--soft:#fbf8f3;--gold:#a9772e}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1a1612;--card:#231e19;--ink:#efe8de;--ink2:#a89b8c;--line:#352e26;--brown:#d29c68;--b2:#b48152;--b3:#7d5f40;--b4:#3a3027;--cream:#2b241d;--soft:#272019;--gold:#d9a85a}}
@@ -175,11 +181,11 @@ details.more>summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--b
 </div>
 <div class="card" style="margin-top:14px"><h2>Test results at a glance</h2><p class="how">All 2,779 listings. p-value: the chance of a gap this big by luck alone (smaller is stronger). The full list and robustness checks are under "More details".</p>
 <div class="scroll"><table class="tt"><tr><th>Test</th><th>Result</th><th>p-value</th><th>Verdict</th></tr>
-<tr><td><b>Price</b> above 2x vs the rest</td><td>33.9% vs 23.2% stalled (+10.7 pts)</td><td>5.1e-08</td><td><span class="pill ok">Pattern found</span></td></tr>
-<tr><td><b>Photos</b> 5 or fewer / 6 / 7+</td><td>69% / 30% / 16% stalled</td><td>2.0e-16</td><td><span class="pill ok">Pattern found</span></td></tr>
-<tr><td><b>States</b> differ (11 states)</td><td>Kerala 42% to Goa 9% stalled</td><td>2.0e-20</td><td><span class="pill ok">Pattern found</span></td></tr>
+<tr><td><b>Price</b> above 2x vs the rest</td><td>33.9% vs 23.2% stalled (+10.7 pts)</td><td>&lt;0.001</td><td><span class="pill ok">Pattern found</span></td></tr>
+<tr><td><b>Photos</b> 5 or fewer / 6 / 7+</td><td>69% / 30% / 16% stalled</td><td>&lt;0.001</td><td><span class="pill ok">Pattern found</span></td></tr>
+<tr><td><b>States</b> differ (11 states)</td><td>Kerala 42% to Goa 9% stalled</td><td>&lt;0.001</td><td><span class="pill ok">Pattern found</span></td></tr>
 <tr><td><b>Hill vs other</b>, without Goa</td><td>30.3% vs 29.9% in the 11 states</td><td>0.88</td><td><span class="pill no">Not supported</span></td></tr>
-<tr><td><b>Size</b> 0-1 / 2 / 3-4 / 5+ bedrooms</td><td>26.4% / 17.5% / 24.0% / 44.5%</td><td>3.2e-14</td><td><span class="pill ok">Pattern found</span></td></tr>
+<tr><td><b>Size</b> 0-1 / 2 / 3-4 / 5+ bedrooms</td><td>26.4% / 17.5% / 24.0% / 44.5%</td><td>&lt;0.001</td><td><span class="pill ok">Pattern found</span></td></tr>
 <tr><td><b>Held up?</b> same state, same size, equal weights, big states dropped</td><td>Photos, price and size gaps stay in every check</td><td>-</td><td><span class="pill ok">Holds</span></td></tr></table></div></div>
 <div class="card" style="margin-top:14px"><h2>How a host reads the result</h2><p class="how">Designed, not yet run. It gives a signal for one host, not proof.</p>
 <div class="spec">
@@ -274,17 +280,17 @@ details.more>summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--b
 </div>
 <div class="card" style="margin-top:14px"><h2>All test results</h2><p class="how">All 2,779 listings (the state test uses the 11 states with 50+ listings). Derived. p-value: the chance of seeing a gap this big by luck alone (smaller is stronger). Cramer's V: size of the gap (0.1 small, 0.3 medium). Odds ratio above 1: more likely to stall.</p>
 <div class="scroll"><table class="tt"><tr><th>Test</th><th>Result</th><th>Effect</th><th>p-value</th><th>Verdict</th></tr>
-<tr><td><b>H1</b> Price vs state median</td><td>Stalled rises from 20.2% (0.5x or less) to 33.9% (above 2x)</td><td>V 0.112 (small)</td><td>5.5e-07</td><td><span class="pill ok">Pattern found</span></td></tr>
-<tr><td><b>H1</b> Above 2x vs the rest</td><td>33.9% vs 23.2% (+10.7 pts)</td><td>+10.7 pts</td><td>5.1e-08</td><td><span class="pill ok">Pattern found</span></td></tr>
-<tr><td><b>H1</b> With controls (state, capacity)</td><td>Odds ratio 1.25 per doubling of price (CI 1.16 to 1.34)</td><td>OR 1.25</td><td>9.1e-10</td><td><span class="pill ok">Pattern found</span></td></tr>
-<tr><td><b>H2</b> Photos: 5 or fewer / 6 / 7+</td><td>69% / 30% / 16% stalled (5 or fewer = 16 listings)</td><td>V 0.161</td><td>2.0e-16</td><td><span class="pill ok">Pattern found</span></td></tr>
-<tr><td><b>H2</b> With controls (price, capacity, state)</td><td>Odds ratio 0.45 for 7+ photos (CI 0.36 to 0.55)</td><td>OR 0.45</td><td>1.9e-13</td><td><span class="pill ok">Directional</span></td></tr>
-<tr><td><b>H3</b> States differ (11 states with 50+ listings)</td><td>Chi-square 117.0, 10 degrees of freedom</td><td>V 0.212</td><td>2.0e-20</td><td><span class="pill ok">Pattern found</span></td></tr>
-<tr><td><b>H3</b> Hill vs other (11 states)</td><td>30.3% vs 23.4% (+6.9 pts)</td><td>+6.9 pts</td><td>8.2e-05</td><td><span class="pill">Driven by Goa</span></td></tr>
+<tr><td><b>H1</b> Price vs state median</td><td>Stalled rises from 20.2% (0.5x or less) to 33.9% (above 2x)</td><td>V 0.112 (small)</td><td>&lt;0.001</td><td><span class="pill ok">Pattern found</span></td></tr>
+<tr><td><b>H1</b> Above 2x vs the rest</td><td>33.9% vs 23.2% (+10.7 pts)</td><td>+10.7 pts</td><td>&lt;0.001</td><td><span class="pill ok">Pattern found</span></td></tr>
+<tr><td><b>H1</b> With controls (state, capacity)</td><td>Odds ratio 1.25 per doubling of price (CI 1.16 to 1.34)</td><td>OR 1.25</td><td>&lt;0.001</td><td><span class="pill ok">Pattern found</span></td></tr>
+<tr><td><b>H2</b> Photos: 5 or fewer / 6 / 7+</td><td>69% / 30% / 16% stalled (5 or fewer = 16 listings)</td><td>V 0.161</td><td>&lt;0.001</td><td><span class="pill ok">Pattern found</span></td></tr>
+<tr><td><b>H2</b> With controls (price, capacity, state)</td><td>Odds ratio 0.45 for 7+ photos (CI 0.36 to 0.55)</td><td>OR 0.45</td><td>&lt;0.001</td><td><span class="pill ok">Directional</span></td></tr>
+<tr><td><b>H3</b> States differ (11 states with 50+ listings)</td><td>Chi-square 117.0, 10 degrees of freedom</td><td>V 0.212</td><td>&lt;0.001</td><td><span class="pill ok">Pattern found</span></td></tr>
+<tr><td><b>H3</b> Hill vs other (11 states)</td><td>30.3% vs 23.4% (+6.9 pts)</td><td>+6.9 pts</td><td>&lt;0.001</td><td><span class="pill">Driven by Goa</span></td></tr>
 <tr><td><b>H3</b> Hill vs other, without Goa (11 states)</td><td>30.3% vs 29.9% (+0.4 pts)</td><td>none</td><td>0.88</td><td><span class="pill no">Not supported</span></td></tr>
 <tr><td><b>H3</b> Same, all listings, without Goa</td><td>30.6% vs 27.4% (+3.2 pts)</td><td>small</td><td>0.098</td><td><span class="pill no">Not significant</span></td></tr>
-<tr><td><b>H5</b> Stalled by bedroom band (0-1 / 2 / 3-4 / 5+)</td><td>26.4% / 17.5% / 24.0% / 44.5%</td><td>V 0.154</td><td>3.2e-14</td><td><span class="pill ok">Pattern found</span></td></tr>
-<tr><td><b>H5</b> 5+ bedrooms, with controls (state, price)</td><td>Odds ratio 1.99 (CI 1.50 to 2.65)</td><td>OR 1.99</td><td>2.2e-06</td><td><span class="pill ok">Pattern found</span></td></tr>
+<tr><td><b>H5</b> Stalled by bedroom band (0-1 / 2 / 3-4 / 5+)</td><td>26.4% / 17.5% / 24.0% / 44.5%</td><td>V 0.154</td><td>&lt;0.001</td><td><span class="pill ok">Pattern found</span></td></tr>
+<tr><td><b>H5</b> 5+ bedrooms, with controls (state, price)</td><td>Odds ratio 1.99 (CI 1.50 to 2.65)</td><td>OR 1.99</td><td>&lt;0.001</td><td><span class="pill ok">Pattern found</span></td></tr>
 <tr><td><b>H4</b> Amenity count</td><td>Not tested: the scrape caps amenities near 8 per listing</td><td>-</td><td>-</td><td><span class="pill">Not computable</span></td></tr></table></div></div>
 <div class="card" style="margin-top:14px"><h2>Do the three main patterns hold up?</h2><p class="how">Stalled share, flagged group vs the rest. Each check tries to break the pattern. "x of y" is how many state or size groups point the same way.</p>
 <div class="scroll"><table class="tt"><tr><th>Pattern</th><th>All listings</th><th>Same state</th><th>Same size</th><th>States weighted equally</th><th>Drop one big state (Himachal Pradesh / Goa / Uttarakhand)</th></tr>

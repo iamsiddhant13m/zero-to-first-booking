@@ -18,3 +18,6 @@
 | Z-014 | 2026-12-28 | Host Experiment Kit is the main test; A/B kept as the platform version | Anyone can run the kit; A/B cannot be run from public data |
 | Z-015 | 2026-12-28 | Raw data never on GitHub; aggregate tables only | Dataset terms; privacy |
 | Z-016 | 2026-12-28 | Dashboard numbers generated from tables, prose numbers checked by script | Removes hand-typed chart numbers |
+| Z-017 | 2026-12-29 | Repo made public after final review; live dashboard on GitHub Pages | Licence and README checked; only aggregate tables are in the repo |
+| Z-018 | 2026-12-29 | MIT licence for the code; dataset stays CC0 from its uploader | Clear reuse terms; the README notes the dataset author's request |
+| Z-019 | 2026-12-29 | Tiny p-values shown as "<0.001"; `requirements.txt` and run commands added | Readable results; the project can be rerun from the README alone |

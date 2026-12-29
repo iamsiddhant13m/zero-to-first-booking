@@ -59,16 +59,16 @@ Owners and timing are scenario proposals.
 ## How it fits together
 
 ```mermaid
-flowchart LR
-  A[airbnb.csv: 12,805 rows] --> B[(DuckDB raw)]
-  B --> C[(listings_india: 2,779)]
-  C --> D[(listings_clean)]
-  D --> E[11 SQL queries F1 to F11 + reconciliation checks]
-  D --> F[Python: tests, robustness, A/B sizes]
-  E --> G[Summary tables: counts and percentages only]
+flowchart TD
+  A["airbnb.csv<br/>12,805 rows"] --> B[("DuckDB raw")]
+  B --> C[("listings_india<br/>2,779 rows")]
+  C --> D[("listings_clean")]
+  D --> E["SQL: 11 funnel queries<br/>+ reconciliation checks"]
+  D --> F["Python: tests, robustness,<br/>A/B sizes"]
+  E --> G["Summary tables<br/>counts and percentages only"]
   F --> G
-  G --> H[Dashboard + RESULTS.md]
-  F --> I[Product docs: PRD, test plan, 45-day plan]
+  G --> H["Dashboard + RESULTS.md"]
+  F --> I["Product docs: PRD,<br/>test plan, 45-day plan"]
 ```
 
 ## Repository map
@@ -101,6 +101,6 @@ flowchart LR
 
 ## Data and licence
 
-The dataset is licensed CC0 by its uploader; its author asks users to follow Airbnb's terms. Only aggregate tables (counts and percentages) are included here.
+Code is released under the [MIT licence](LICENSE). The dataset is licensed CC0 by its uploader; its author asks users to follow Airbnb's terms. Only aggregate tables (counts and percentages) are included here.
 
 Author: Siddhant Mishra · [GitHub](https://github.com/iamsiddhant13m)

@@ -1,0 +1,6 @@
+# GitHub language statistics
+# Count the SQL files (GitHub skips SQL unless asked to)
+*.sql linguist-detectable=true
+# The dashboard page is a presentation output built from the saved tables, not analysis code
+07_Web_Dashboard/index.html linguist-generated=true
+07_Web_Dashboard/dashboard_template.html linguist-documentation=true

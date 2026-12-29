@@ -7,11 +7,11 @@ Run on the full Kaggle file `airbnb.csv` (Ashish Jangra, "Airbnb Dataset", CC0).
 2. `python 03_Funnel_SQL/run_funnel.py zfb.duckdb 03_Funnel_SQL/funnel.sql 06_Dashboard/summary` - eleven SQL queries, saves F1..F11.csv
 3. `python 04_Tests/run_tests.py zfb.duckdb 06_Dashboard/summary` - hypothesis tests, saves tests_summary.csv
 4. `python 04_Tests/robustness.py zfb.duckdb 06_Dashboard/summary` - robustness checks, saves robustness_summary.csv
-5. `python 04_Tests/sample_size.py` - A/B sample sizes, saves ab_sizes.csv
+5. `python 04_Tests/sample_size.py 06_Dashboard/summary` - A/B sample sizes, saves ab_sizes.csv
 6. `python 04_Tests/make_results_md.py 06_Dashboard/summary RESULTS.md` - writes RESULTS.md from the tables
 7. `python 07_Web_Dashboard/build_dashboard.py 06_Dashboard/summary 07_Web_Dashboard/dashboard_template.html out_folder` - writes summary.json and index.html
 8. `python 07_Web_Dashboard/check_dashboard.py 06_Dashboard/summary out_folder/index.html` - checks the numbers typed in the page against the tables
-Install: `pip install duckdb pandas scipy statsmodels pyarrow`
+Install: `pip install -r requirements.txt` (repo root). No step uses random numbers, so reruns give the same tables.
 
 ## Step 1. Load and clean (build_db.py)
 - Layer 1 `raw_listings`: the raw CSV, every column as text, untouched. 12,805 rows worldwide.

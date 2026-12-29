@@ -1,0 +1,7 @@
+comparison,group_a_pct,n_a,group_b_pct,n_b,gap_points,range_95
+Price above 2x the state median vs the rest,33.9,660,23.2,2119,10.7,6.7 to 14.8
+5+ bedrooms vs fewer,44.5,245,24.0,2534,20.5,14.1 to 27.0
+"5+ bedrooms vs fewer, without the 7+ bedroom rows",40.4,156,24.0,2534,16.4,8.6 to 24.3
+7+ photos vs fewer than 7 (directional),16.0,837,30.0,1942,-14.0,-17.2 to -10.7
+"Hill states vs other states, all listings",30.6,1170,22.2,1609,8.3,5.0 to 11.7
+"Hill states vs other states, without Goa",30.6,1170,27.4,1157,3.2,-0.5 to 6.9

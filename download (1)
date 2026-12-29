@@ -1,0 +1,12 @@
+# raw and private data never go on GitHub
+*.csv
+*.json
+*.parquet
+*.duckdb
+*.db
+data/
+**/raw/
+.env
+*.key
+# aggregated summary tables are allowed (counts and percentages only)
+!06_Dashboard/summary/*.csv

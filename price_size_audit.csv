@@ -1,0 +1,11 @@
+check,what,result
+P1,"Price range, all listings (INR assumed)","393 to 182,588; median 3,994. No sign of mixed currencies"
+P2,Median price by bedrooms (0-1 / 2 / 3-4 / 5-6 / 7+),"2,853 / 5,135 / 9,700 / 10,067 / 3,994. Price rises up to 6 bedrooms, then drops for 7+"
+P3,"Listings with 7+ bedrooms: how many, median guests, share with no reviews","89 listings, median guests 16 (Airbnb caps at 16); 51.7% with no reviews. These look like multi-room homestays or camps priced per room"
+P4,No-review share: 5-6 bedrooms vs 7+ vs fewer than 5,40.4% (n=156) / 51.7% (n=89) / 24.0% (n=2534)
+P5,"5+ bedrooms vs fewer, all rows (state, price, guests, listing age controlled)",odds ratio 2.79 (CI 1.92 to 4.05)
+P6,"5+ bedrooms vs fewer, leaving out the 7+ bedroom rows",odds ratio 2.28 (CI 1.49 to 3.50)
+P7,"Price per doubling vs state median, all rows (controls: state, guests, listing age)",odds ratio 1.26 (CI 1.17 to 1.36)
+P8,"Same, leaving out 7+ bedroom rows",odds ratio 1.32 (CI 1.22 to 1.43)
+P9,"Same, price per guest instead of price per night",odds ratio 1.33 (CI 1.23 to 1.44)
+P10,"Price per doubling, also controlling for bedrooms",odds ratio 1.23 (CI 1.15 to 1.32)

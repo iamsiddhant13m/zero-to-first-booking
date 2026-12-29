@@ -1,0 +1,5 @@
+check,what,result,p_value
+E1,Share of listings with exactly 6 photos (likely a scrape limit),"1,926 of 2,779 = 69%",
+E2,"6 vs 7+ photos, controlling for state, price, guests and listing age",odds ratio 0.47 (CI 0.37 to 0.59),3e-11
+E3,"Inside the uncapped part (7+ photos, n=837): share with no reviews by photo count",7: 16.9% / 8-9: 12.8% / 10+: 22.7%  (not a steady trend),0.053
+E4,Inside the uncapped part: odds per extra photo (same controls),"odds ratio 0.76 (CI 0.58 to 0.99), borderline",0.042

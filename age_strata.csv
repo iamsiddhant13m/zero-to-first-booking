@@ -1,0 +1,10 @@
+factor,group,listings,with_factor,nr_with,nr_without,gap_points
+Price above 2x state median,All listings,2779,660,33.9,23.2,10.7
+Price above 2x state median,Older ID format,2240,506,26.7,18.1,8.6
+Price above 2x state median,Newer 18-digit ID,539,154,57.8,46.2,11.6
+5+ bedrooms,All listings,2779,245,44.5,24.0,20.5
+5+ bedrooms,Older ID format,2240,184,38.0,18.4,19.6
+5+ bedrooms,Newer 18-digit ID,539,61,63.9,47.7,16.2
+7+ photos,All listings,2779,837,16.0,30.0,-14.0
+7+ photos,Older ID format,2240,704,12.2,23.6,-11.4
+7+ photos,Newer 18-digit ID,539,133,36.1,53.9,-17.9

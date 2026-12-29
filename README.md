@@ -1,6 +1,6 @@
 # Zero to First Booking
 
-**Why do Indian Airbnb listings stall before a first review, and what should a host or platform try first?**
+**What differs between Indian Airbnb listings with and without reviews, and what could a host or platform test first?**
 
 **[▶ Live dashboard](https://iamsiddhant13m.github.io/zero-to-first-booking/07_Web_Dashboard/index.html)** · [Findings](#the-answer-in-30-seconds) · [Action plan](#action-plan) · [Technical overview](docs/TECHNICAL_OVERVIEW.md) · [All results](RESULTS.md)
 
@@ -8,26 +8,28 @@ An end-to-end business analytics case study on a public Kaggle file of 2,779 Ind
 
 > Independent case study using public data. Not affiliated with or endorsed by Airbnb.
 
+**At a glance**
+
+- **Who:** Siddhant Mishra, applying for entry-level Data Analyst and Business Analyst roles · [GitHub profile](https://github.com/iamsiddhant13m)
+- **Tools:** SQL (DuckDB), Python (pandas, SciPy, statsmodels), a web dashboard (HTML and JavaScript)
+- **One-line finding:** 1 in 4 Indian Airbnb listings in this snapshot has no review yet, and the share is higher for big homes (+20.5 points) and for prices far above the local median (+10.7 points).
+- **One-line caution:** one public snapshot, so these are patterns, not causes.
+
 [![Dashboard: problem and analysis](docs/images/dashboard_hero.png)](https://iamsiddhant13m.github.io/zero-to-first-booking/07_Web_Dashboard/index.html)
 
 ## The answer in 30 seconds
 
-1 in 4 listings has no review yet. Photos, price against the local median and property size go with who stalls. State matters too, but the hill-state gap is mostly Goa.
+1 in 4 listings has no review yet. Big homes and prices far above the local median go with that. Photo count points the same way but only as a hint, and the hill-state gap is mostly Goa.
 
-| Finding | Number | Label |
+| What | Number | Label |
 |---|---|---|
-| Listings analysed | 2,779 (Indian rows of 12,805 worldwide) | Observed |
-| Stalled (0 reviews) | 25.8% (716 listings) | Derived |
-| Have 1+ review / 10+ reviews | 74.2% (2,063) / 35.6% (989) | Derived |
-| Photos: 7+ vs fewer than 7, share stalled | 16.0% vs 30.0% | Derived, association |
-| Price above 2x the state median vs the rest | 33.9% vs 23.2% stalled | Derived, association |
-| 5+ bedroom homes vs the rest | 44.5% (245 listings) vs 24.0% stalled | Derived, association |
-| Hill states vs other states | 30.6% vs 22.2% stalled; without Goa 30.6% vs 27.4% (p = 0.098, not significant) | Derived |
-| Range across states (50+ listings) | Kerala 41.6% down to Goa 9.1% | Derived |
-| A/B test size for a 5-point drop | about 1,100 listings per group | Scenario, designed |
-| Target in the plan | stalled share 25.8% to 20.8% | Scenario |
+| Listings with no reviews yet | 25.8% (716 of 2,779) | Derived |
+| Priced above 2x the state median vs the rest | 33.9% vs 23.2% with no reviews: **+10.7 points** (range 6.7 to 14.8) | Derived, association |
+| 5+ bedroom homes vs the rest | 44.5% vs 24.0% with no reviews: **+20.5 points** (range 14.1 to 27.0) | Derived, association |
 
-The three main patterns hold within the same state, within the same property size, with every state weighted equally, and with any one big state dropped.
+More in [RESULTS.md](RESULTS.md): states (Kerala 41.6% to Goa 9.1%), photos, hill states, listing-age check, test sizes. All numbers are counted from one public snapshot.
+
+The price and size gaps hold within the same state, within the same property size, with every state weighted equally, and with any one big state dropped. They also hold after adjusting for listing age (using listing ID as a rough age proxy).
 
 ## Dashboard pages
 
@@ -43,15 +45,17 @@ Four stages over 45 days. Each stage ends with a gate or a decision. The main te
 
 ![Action plan flowchart](docs/images/action_plan_flowchart.png)
 
-Owners and timing are scenario proposals.
+Owners and timing are scenario proposals. The plan, the RICE scores, the A/B test and the Host Experiment Kit are hypotheses to test, not results; the Kit has no control group, so it is a first look only.
+
+**What I would do with real Airbnb data:** use listing creation dates and booking records to measure time to first booking (not reviews), randomise a price guide and a photo prompt on new listings, and start with a two-week pilot in one city.
 
 ## Skills demonstrated
 
 | Area | What the project shows |
 |---|---|
 | **SQL (DuckDB)** | Three-layer pipeline (raw file, `listings_india`, `listings_clean`) with reconciliation checks; eleven funnel queries (F1 to F11) covering funnel, hill vs other, state, price band, capacity, photos, size, type and review mix |
-| **Python** | pandas for cleaning and cross-checks; SciPy and statsmodels for chi-square, Cramér's V, logistic regression and Mantel-Haenszel; robustness checks (within state, within size, equal state weights, drop one state); A/B sample-size calculation |
-| **Analytics thinking** | One clear proxy (a review stands in for a completed stay), every number labelled Observed / Derived / Scenario, a decision log (Z-001 to Z-016) |
+| **Python** | pandas for cleaning and cross-checks; SciPy and statsmodels for significance tests and logistic regression; robustness checks (within state, within size, equal state weights, drop one state, listing age); A/B sample-size calculation |
+| **Analytics thinking** | One clear proxy (a review stands in for a completed stay), every number labelled Observed / Derived / Scenario, a decision log (Z-001 to Z-027) |
 | **Product thinking** | Problem statement, metrics, RICE ranking, PRD and test plan in `05_Product_Docs`; a host-level experiment that one host can run alone |
 | **Communication** | A three-slide dashboard from problem to test to action plan, with a takeaway under every chart |
 | **AI-assisted workflow** | Built with Claude as a pair-analyst under strict rules: no invented numbers, every result run and checked locally. See [AI_LOG.md](AI_LOG.md) |
@@ -97,6 +101,12 @@ python 03_Funnel_SQL/run_funnel.py zfb.duckdb 03_Funnel_SQL/funnel.sql 06_Dashbo
 python 04_Tests/run_tests.py zfb.duckdb 06_Dashboard/summary
 python 04_Tests/robustness.py zfb.duckdb 06_Dashboard/summary
 python 04_Tests/sample_size.py 06_Dashboard/summary
+python 04_Tests/age_check.py zfb.duckdb 06_Dashboard/summary
+python 04_Tests/age_strata.py zfb.duckdb 06_Dashboard/summary
+python 04_Tests/photo_check.py zfb.duckdb 06_Dashboard/summary
+python 04_Tests/price_size_audit.py zfb.duckdb 06_Dashboard/summary
+python 04_Tests/effect_sizes.py zfb.duckdb 06_Dashboard/summary
+python 04_Tests/power_check.py 06_Dashboard/summary
 python 04_Tests/make_results_md.py 06_Dashboard/summary RESULTS.md
 python 07_Web_Dashboard/build_dashboard.py 06_Dashboard/summary 07_Web_Dashboard/dashboard_template.html dashboard_out
 python 07_Web_Dashboard/check_dashboard.py 06_Dashboard/summary dashboard_out/index.html
@@ -106,11 +116,16 @@ No step uses random numbers, so the same file gives the same tables every time. 
 
 ## Read with care
 
-- "Stalled" means 0 reviews. A review stands in for a completed stay, and listing age is not in the file, so some stalled listings may simply be new.
+- "No reviews yet" means 0 reviews. A review stands in for a completed stay. Listing dates are not in the file, so I used the listing ID as a rough age check (`04_Tests/age_check.py`). Newer listings are much more likely to have no reviews (11.2% of the oldest fifth vs 50.0% of the newest). The photo, bedroom and price patterns point the same way inside old and new listings (`04_Tests/age_strata.py`), but the age control is rough: with it, the price gap is about +8 points and the 5+ bedroom gap about +14, smaller than the raw +10.7 and +20.5. Airbnb's "New" tag only means fewer than 3 reviews, so it is not an age signal.
 - The patterns are associations, not proof of cause.
+- Zero reviews cannot tell "never booked" from "booked but not reviewed". The file has no scrape date, and delisted listings are missing, so 25.8% describes this file, not all of India.
+- Bedrooms look partly defaulted (51% of listings show exactly 1), and only 245 listings have 5+ bedrooms. The state names were cleaned by hand from addresses. Confidence ranges ignore that one host can own several listings.
+- About 30 tests and checks were run with no correction for repeated testing. The main gaps are far below even a strict cut-off (p under 0.002); the hill-state gap without Goa is not (p = 0.098).
+- The price gap only shows above 2x the state median; between 0.5x and 2x the no-review share is flat (20% to 26%).
 - One scrape, not a census of India: Himachal Pradesh, Goa and Uttarakhand make up about 55% of the listings.
 - Photo counts come from image links and bunch at exactly 6, so the photo result is directional.
-- The A/B test is a design. The Host Experiment Kit is the first step a host can run on their own.
+- The A/B test is a design. A simulation (`04_Tests/power_check.py`) shows the planned size finds a real 5-point drop about 80% of the time, but a 3-point drop only about 38% of the time.
+- The Host Experiment Kit is the first step a host can run on their own.
 
 ## Data and licence
 

@@ -81,7 +81,7 @@ SELECT inferred_type, count(*) AS listings,
 FROM t GROUP BY 1 ORDER BY stalled_pct;
 
 -- F9 Review mix (feeds the donut): 0 / exactly 1 / 2-9 / 10+
-SELECT CASE WHEN num_reviews=0 THEN '1 0 reviews (stalled)' WHEN num_reviews=1 THEN '2 Exactly 1 review'
+SELECT CASE WHEN num_reviews=0 THEN '1 0 reviews (no reviews yet)' WHEN num_reviews=1 THEN '2 Exactly 1 review'
             WHEN num_reviews<=9 THEN '3 2 to 9 reviews' ELSE '4 10+ reviews' END AS review_band,
        count(*) AS listings
 FROM listings_clean GROUP BY 1 ORDER BY 1;

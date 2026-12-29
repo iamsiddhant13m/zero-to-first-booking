@@ -21,7 +21,7 @@ def gap(sub, f):  # stalled % flagged vs not flagged
 # (a) cleaner photo comparison: 6 photos vs 7+ only (drops the 16 listings with 5 or fewer)
 s = d[d.photos_in_scrape >= 6]; t = pd.crosstab(s.photos_in_scrape >= 7, s.stalled); p = stats.chi2_contingency(t)[1]
 sh = t[1] / t.sum(axis=1)
-rows.append(("A", "photos", "Exactly 6 photos vs 7+ (drops 16 listings with 5 or fewer)", f"stalled {sh[False]*100:.1f}% vs {sh[True]*100:.1f}%", p))
+rows.append(("A", "photos", "Exactly 6 photos vs 7+ (drops 16 listings with 5 or fewer)", f"no reviews {sh[False]*100:.1f}% vs {sh[True]*100:.1f}%", p))
 
 # (b) same-state and same-size comparisons: Mantel-Haenszel pooled odds ratio + how many strata agree
 for key, f in flags.items():
@@ -44,14 +44,14 @@ for key, f in flags.items():
 w = 1 / d.groupby("sg").listing_id.transform("count")
 for key, f in flags.items():
     a = np.average(d.stalled[f], weights=w[f]) * 100; b = np.average(d.stalled[~f], weights=w[~f]) * 100
-    rows.append(("C", key, f"{names[key]}, every state weighted equally", f"stalled {a:.1f}% vs {b:.1f}% (unweighted: {d.stalled[f].mean()*100:.1f}% vs {d.stalled[~f].mean()*100:.1f}%)", np.nan))
+    rows.append(("C", key, f"{names[key]}, every state weighted equally", f"no reviews {a:.1f}% vs {b:.1f}% (unweighted: {d.stalled[f].mean()*100:.1f}% vs {d.stalled[~f].mean()*100:.1f}%)", np.nan))
 
 # (d) drop each of the three biggest states in turn
 for st_name in ("Himachal Pradesh", "Goa", "Uttarakhand"):
     s = d[d.state != st_name]
     for key, f in flags.items():
         a, b, na, nb = gap(s, f); t = pd.crosstab(f.loc[s.index], s.stalled); p = stats.chi2_contingency(t)[1]
-        rows.append(("D", key, f"{names[key]}, without {st_name} (n={len(s)})", f"stalled {a:.1f}% vs {b:.1f}%", p))
+        rows.append(("D", key, f"{names[key]}, without {st_name} (n={len(s)})", f"no reviews {a:.1f}% vs {b:.1f}%", p))
 
 res = pd.DataFrame(rows, columns=["check", "pattern", "what", "result", "p_value"])
 res["p_value"] = res.p_value.map(lambda x: float(f"{x:.3g}") if pd.notna(x) else x)

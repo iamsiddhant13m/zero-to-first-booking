@@ -14,15 +14,15 @@ must += [f"{f4.stalled_pct.iloc[0]}% (0.5x or less) to {f4.stalled_pct.iloc[4]}%
 for r in t.itertuples():                       # every test's p-value and headline appear in the table
     p = f"{r.p_value:.1e}".replace("e-0", "e-").replace("e-", "e-0") if False else None
 for col in ("H1b", "H2b", "H5b"):
-    r = t[t.test == col].iloc[0]; must.append(r.result.replace("stalled ", "").split("= ")[-1])
+    r = t[t.test == col].iloc[0]; must.append(r.result.replace("no reviews ", "").split("= ")[-1])
 must += ["1 in 4 listings has no review yet", "Pattern found", "29.6% vs 16.0%", "Odds ratio 0.44, 12 of 12", "Odds ratio 1.73, 11 of 12", "Odds ratio 2.48, 10 of 10", "16.6% vs 32.5%", "36.9% vs 25.3%", "42.9% vs 26.6%", "V 0.112", "V 0.161", "V 0.212", "V 0.154", "OR 1.25", "OR 0.45", "OR 1.99", "&lt;0.001", "0.88", "0.098"]
 h3 = t[t.test == "H3b"].reset_index(drop=True)
-for i, r in h3.iterrows(): must.append(r.result.replace("stalled hill ", "").replace(" vs other ", " vs "))
+for i, r in h3.iterrows(): must.append(r.result.replace("no reviews: hill ", "").replace(" vs other ", " vs "))
 rb = rd("robustness_summary")                      # robustness numbers come from the saved table
 for r in rb[rb.check == "B"].itertuples():
     m = re.search(r"pooled odds ratio ([\d.]+).*in (\d+ of \d+)", r.result); must.append(f"Odds ratio {m.group(1)}"); must.append(m.group(2))
 for r in rb[rb.check == "C"].itertuples():
-    m = re.search(r"stalled ([\d.]+% vs [\d.]+%)", r.result); must.append(m.group(1))
+    m = re.search(r"no reviews ([\d.]+% vs [\d.]+%)", r.result); must.append(m.group(1))
 for r in t.itertuples():                       # p-values below 0.001 are shown as <0.001, never in raw e-notation
     if r.p_value < 0.001 and f"{r.p_value:.1e}" in text: bad.append(f"raw p-value shown: {r.p_value:.1e}")
     if r.p_value < 0.001 and text.count("&lt;0.001") < 9: bad.append("expected <0.001 p-values in the tables")

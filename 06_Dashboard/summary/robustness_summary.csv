@@ -1,20 +1,20 @@
 check,pattern,what,result,p_value
-A,photos,Exactly 6 photos vs 7+ (drops 16 listings with 5 or fewer),stalled 29.6% vs 16.0%,5.98e-14
+A,photos,Exactly 6 photos vs 7+ (drops 16 listings with 5 or fewer),no reviews 29.6% vs 16.0%,5.98e-14
 B,photos,"7+ photos vs under 7, compared same state",pooled odds ratio 0.44 (CI 0.36 to 0.55); same direction in 12 of 12 groups,1.81e-14
 B,photos,"7+ photos vs under 7, compared same size band",pooled odds ratio 0.47 (CI 0.38 to 0.58); same direction in 4 of 4 groups,8.45e-13
 B,price,"price above 2x vs rest, compared same state",pooled odds ratio 1.73 (CI 1.42 to 2.11); same direction in 11 of 12 groups,4.07e-08
 B,price,"price above 2x vs rest, compared same size band",pooled odds ratio 1.86 (CI 1.49 to 2.32); same direction in 4 of 4 groups,1.45e-08
 B,bedrooms,"5+ bedrooms vs fewer, compared same state",pooled odds ratio 2.48 (CI 1.87 to 3.28); same direction in 10 of 10 groups,1.01e-10
 B,bedrooms,"5+ bedrooms vs fewer, compared same state and price band",pooled odds ratio 2.35 (CI 1.73 to 3.18); same direction in 13 of 15 groups,2.54e-08
-C,photos,"7+ photos vs under 7, every state weighted equally",stalled 16.6% vs 32.5% (unweighted: 16.0% vs 30.0%),
-C,price,"price above 2x vs rest, every state weighted equally",stalled 36.9% vs 25.3% (unweighted: 33.9% vs 23.2%),
-C,bedrooms,"5+ bedrooms vs fewer, every state weighted equally",stalled 42.9% vs 26.6% (unweighted: 44.5% vs 24.0%),
-D,photos,"7+ photos vs under 7, without Himachal Pradesh (n=2101)",stalled 15.4% vs 28.7%,1.98e-10
-D,price,"price above 2x vs rest, without Himachal Pradesh (n=2101)",stalled 33.0% vs 22.4%,2.32e-06
-D,bedrooms,"5+ bedrooms vs fewer, without Himachal Pradesh (n=2101)",stalled 41.9% vs 23.4%,1.89e-07
-D,photos,"7+ photos vs under 7, without Goa (n=2327)",stalled 17.9% vs 33.7%,2.05e-14
-D,price,"price above 2x vs rest, without Goa (n=2327)",stalled 38.7% vs 26.0%,1.24e-08
-D,bedrooms,"5+ bedrooms vs fewer, without Goa (n=2327)",stalled 46.7% vs 27.1%,1.03e-09
-D,photos,"7+ photos vs under 7, without Uttarakhand (n=2369)",stalled 15.7% vs 28.4%,7.64e-11
-D,price,"price above 2x vs rest, without Uttarakhand (n=2369)",stalled 32.8% vs 22.1%,3.09e-07
-D,bedrooms,"5+ bedrooms vs fewer, without Uttarakhand (n=2369)",stalled 43.1% vs 22.8%,1.19e-10
+C,photos,"7+ photos vs under 7, every state weighted equally",no reviews 16.6% vs 32.5% (unweighted: 16.0% vs 30.0%),
+C,price,"price above 2x vs rest, every state weighted equally",no reviews 36.9% vs 25.3% (unweighted: 33.9% vs 23.2%),
+C,bedrooms,"5+ bedrooms vs fewer, every state weighted equally",no reviews 42.9% vs 26.6% (unweighted: 44.5% vs 24.0%),
+D,photos,"7+ photos vs under 7, without Himachal Pradesh (n=2101)",no reviews 15.4% vs 28.7%,1.98e-10
+D,price,"price above 2x vs rest, without Himachal Pradesh (n=2101)",no reviews 33.0% vs 22.4%,2.32e-06
+D,bedrooms,"5+ bedrooms vs fewer, without Himachal Pradesh (n=2101)",no reviews 41.9% vs 23.4%,1.89e-07
+D,photos,"7+ photos vs under 7, without Goa (n=2327)",no reviews 17.9% vs 33.7%,2.05e-14
+D,price,"price above 2x vs rest, without Goa (n=2327)",no reviews 38.7% vs 26.0%,1.24e-08
+D,bedrooms,"5+ bedrooms vs fewer, without Goa (n=2327)",no reviews 46.7% vs 27.1%,1.03e-09
+D,photos,"7+ photos vs under 7, without Uttarakhand (n=2369)",no reviews 15.7% vs 28.4%,7.64e-11
+D,price,"price above 2x vs rest, without Uttarakhand (n=2369)",no reviews 32.8% vs 22.1%,3.09e-07
+D,bedrooms,"5+ bedrooms vs fewer, without Uttarakhand (n=2369)",no reviews 43.1% vs 22.8%,1.19e-10

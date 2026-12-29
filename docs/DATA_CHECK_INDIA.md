@@ -13,7 +13,7 @@
 
 ## Limits (state these in the README)
 1. Snapshot date is not stated by the source. The file dates from 2024, so findings describe that snapshot, not today.
-2. Listing age and creation date are missing. A listing with 0 reviews may be new, not stalled.
+2. Listing age and creation date are missing. A listing with 0 reviews may simply be new. Listing ID is used as a rough age proxy (`04_Tests/age_check.py`); the "New" tag only means fewer than 3 reviews.
 3. Price is "per night in local currency". INR is assumed, not confirmed.
 4. Photos are counted from image links in the scrape (a floor, usually 6). Amenities are capped at about 8 per listing, so they are not used.
 5. The scrape may favour listings that appear in search. It is a sample, not every listing in India.

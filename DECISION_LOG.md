@@ -33,3 +33,4 @@
 | Z-029 | 2026-12-29 | Second review round: age checked inside old and new ID formats (`age_strata.py`), adjusted gaps in points added | The straight-line age term was too crude. Adjusted gaps (price +8, 5+ bedrooms +14) are smaller than the raw ones |
 | Z-030 | 2026-12-29 | Added limits: zero reviews is not "never booked", no scrape date, delisted listings missing, bedrooms look defaulted, hosts not clustered | Raised by reviewers; none can be fixed with this file |
 | Z-031 | 2026-12-29 | Fixed `requirements.txt` (was missing), test count (about 30), hill-state figure bases | Found by the executor check |
+| Z-032 | 2026-12-29 | Added "Start here" walkthrough to the README and seven window-function queries (`interview_queries.sql`) | A visitor should understand the project without asking; the queries use RANK, NTILE, PERCENT_RANK, LAG and running totals on the same data. No new findings |

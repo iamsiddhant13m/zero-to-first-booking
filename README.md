@@ -17,6 +17,38 @@ An end-to-end business analytics case study on a public Kaggle file of 2,779 Ind
 
 [![Dashboard: problem and analysis](docs/images/dashboard_hero.png)](https://iamsiddhant13m.github.io/zero-to-first-booking/07_Web_Dashboard/index.html)
 
+## Start here: what this project is, in plain English
+
+**The situation.** A host lists a home on Airbnb and waits for the first guest. Many never get a review, which is a sign the first stay may not have happened yet. I asked: *in a public file of Indian listings, what do the listings with no reviews have in common, and what could a host or the platform test first?*
+
+**What I did (4 steps).**
+1. **Cleaned the data.** The file has 12,805 listings worldwide. I kept the 2,779 in India, fixed prices, ratings and state names, and checked the counts at every step (`02_Pipeline`).
+2. **Counted with SQL.** Eleven queries show the funnel (all listings, 1+ reviews, 10+ reviews) and split it by state, price, size and photos (`03_Funnel_SQL/funnel.sql`). A second file of window-function queries is in `03_Funnel_SQL/interview_queries.sql`.
+3. **Tested with Python.** Significance tests and regressions, plus extra checks: same-state comparisons, dropping one state at a time, and a listing-age check (`04_Tests`).
+4. **Turned it into a plan.** A three-page dashboard, product documents and a 45-day test plan (`05_Product_Docs`, `07_Web_Dashboard`).
+
+**What I found.** 1 in 4 listings has no review yet. Very large homes (5+ bedrooms) and listings priced far above their state's median are the most likely to have none. Location matters a lot too (Kerala 41.6% vs Goa 9.1%). After adjusting for state, guests and listing age, the gaps are about +8 points for high prices and +14 points for large homes.
+
+**What this does not show.** A review is not the same as a booking, the file is a single snapshot with no dates, and these are patterns, not causes. The plan is a set of ideas to test, not results.
+
+**How to explore (pick one).**
+- **30 seconds:** open the [live dashboard](https://iamsiddhant13m.github.io/zero-to-first-booking/07_Web_Dashboard/index.html) and click through its three pages.
+- **5 minutes:** read [RESULTS.md](RESULTS.md) for every number and its range.
+- **Code:** read `03_Funnel_SQL` and `04_Tests`, or follow the run steps below to rebuild everything from the raw file.
+- **Thinking:** [DECISION_LOG.md](DECISION_LOG.md) lists every choice I made and why, and [AI_LOG.md](AI_LOG.md) shows how I used AI and checked it.
+
+**Repo map.**
+
+| Folder or file | What is in it |
+|---|---|
+| `02_Pipeline` | Builds the database from the raw file |
+| `03_Funnel_SQL` | The funnel queries (F1 to F11) and window-function practice queries (Q1 to Q7) |
+| `04_Tests` | Statistical tests, robustness and age checks, A/B sizing and power simulation |
+| `05_Product_Docs` | Problem statement, metrics, RICE scores, PRD and test plan |
+| `06_Dashboard/summary` | Saved summary tables (counts and percentages only, no raw data) |
+| `07_Web_Dashboard` | The three-page dashboard and the script that checks its numbers |
+| `docs` | Technical overview, data check and images |
+
 ## The answer in 30 seconds
 
 1 in 4 listings has no review yet. Big homes and prices far above the local median go with that. Photo count points the same way but only as a hint, and the hill-state gap is mostly Goa.
@@ -53,9 +85,9 @@ Owners and timing are scenario proposals. The plan, the RICE scores, the A/B tes
 
 | Area | What the project shows |
 |---|---|
-| **SQL (DuckDB)** | Three-layer pipeline (raw file, `listings_india`, `listings_clean`) with reconciliation checks; eleven funnel queries (F1 to F11) covering funnel, hill vs other, state, price band, capacity, photos, size, type and review mix |
+| **SQL (DuckDB)** | Three-layer pipeline (raw file, `listings_india`, `listings_clean`) with reconciliation checks; eleven funnel queries (F1 to F11) plus seven window-function and CTE queries (`interview_queries.sql`: RANK, NTILE, PERCENT_RANK, LAG, running totals) covering funnel, hill vs other, state, price band, capacity, photos, size, type and review mix |
 | **Python** | pandas for cleaning and cross-checks; SciPy and statsmodels for significance tests and logistic regression; robustness checks (within state, within size, equal state weights, drop one state, listing age); A/B sample-size calculation |
-| **Analytics thinking** | One clear proxy (a review stands in for a completed stay), every number labelled Observed / Derived / Scenario, a decision log (Z-001 to Z-027) |
+| **Analytics thinking** | One clear proxy (a review stands in for a completed stay), every number labelled Observed / Derived / Scenario, a decision log (Z-001 to Z-032) |
 | **Product thinking** | Problem statement, metrics, RICE ranking, PRD and test plan in `05_Product_Docs`; a host-level experiment that one host can run alone |
 | **Communication** | A three-slide dashboard from problem to test to action plan, with a takeaway under every chart |
 | **AI-assisted workflow** | Built with Claude as a pair-analyst under strict rules: no invented numbers, every result run and checked locally. See [AI_LOG.md](AI_LOG.md) |
@@ -98,6 +130,7 @@ flowchart TD
 ```bash
 python 02_Pipeline/build_db.py airbnb.csv zfb.duckdb
 python 03_Funnel_SQL/run_funnel.py zfb.duckdb 03_Funnel_SQL/funnel.sql 06_Dashboard/summary
+python 03_Funnel_SQL/run_funnel.py zfb.duckdb 03_Funnel_SQL/interview_queries.sql sql_practice_out   # optional
 python 04_Tests/run_tests.py zfb.duckdb 06_Dashboard/summary
 python 04_Tests/robustness.py zfb.duckdb 06_Dashboard/summary
 python 04_Tests/sample_size.py 06_Dashboard/summary

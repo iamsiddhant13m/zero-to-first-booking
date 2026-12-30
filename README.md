@@ -11,7 +11,7 @@ An end-to-end business analytics case study on a public Kaggle file of 2,779 Ind
 **At a glance**
 
 - **Who:** Siddhant Mishra, applying for entry-level Data Analyst and Business Analyst roles · [GitHub profile](https://github.com/iamsiddhant13m)
-- **Tools:** SQL (DuckDB), Python (pandas, SciPy, statsmodels), a web dashboard (HTML and JavaScript)
+- **Tools:** SQL (DuckDB), Python (pandas, statsmodels), an HTML dashboard, Claude (generative AI assistant, used as a pair-analyst; see [AI_LOG.md](AI_LOG.md))
 - **One-line finding:** 1 in 4 Indian Airbnb listings in this snapshot has no review yet, and the share is higher for big homes (+20.5 points) and for prices far above the local median (+10.7 points).
 - **One-line caution:** one public snapshot, so these are patterns, not causes.
 
